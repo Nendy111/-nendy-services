@@ -1,0 +1,23 @@
+@font-face{font-family:IS;src:url(f/instrument-serif-latin-400-normal.woff2)}
+@font-face{font-family:IS;font-style:italic;src:url(f/instrument-serif-latin-400-italic.woff2)}
+@font-face{font-family:Jost;font-weight:300;src:url(f/jost-latin-300-normal.woff2)}
+@font-face{font-family:Jost;font-weight:400;src:url(f/jost-latin-400-normal.woff2)}
+@font-face{font-family:Jost;font-weight:500;src:url(f/jost-latin-500-normal.woff2)}
+@font-face{font-family:DMM;src:url(f/dm-mono-latin-400-normal.woff2)}
+@font-face{font-family:MS;font-weight:700;font-style:italic;src:url(f/montserrat-latin-700-italic.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#1a1714}
+#root{position:absolute;inset:0;overflow:hidden}
+.L{position:absolute}
+.c{position:absolute;width:34px;height:34px;border-style:solid;border-width:0;z-index:50}
+.c.tl{left:40px;top:40px;border-left-width:2px;border-top-width:2px}.c.tr{right:40px;top:40px;border-right-width:2px;border-top-width:2px}
+.c.bl{left:40px;bottom:40px;border-left-width:2px;border-bottom-width:2px}.c.br{right:40px;bottom:40px;border-right-width:2px;border-bottom-width:2px}
+.top{position:absolute;left:96px;right:96px;top:140px;display:flex;justify-content:space-between;font-family:DMM;font-size:26px;letter-spacing:.22em;text-transform:uppercase;z-index:50}
+.lab{display:flex;align-items:center;gap:18px}.lab i{display:block;width:15px;height:15px;background:#ee07a5;transform:rotate(45deg)}
+.prog{position:absolute;left:96px;right:96px;top:194px;height:3px;z-index:50}
+.bot{position:absolute;left:96px;right:96px;bottom:140px;padding-top:22px;font-family:DMM;font-size:24px;letter-spacing:.14em;z-index:50;display:flex;justify-content:space-between}
+.btn{display:inline-flex;padding:28px 50px;border-radius:999px;font-family:Jost;font-weight:500;font-size:36px;color:#fff;background:linear-gradient(180deg,#ff3cb6,#ee07a5 55%,#c9058b);box-shadow:0 16px 36px rgba(238,7,165,.35);position:relative;overflow:hidden}
+.btn:before{content:"";position:absolute;left:0;right:0;top:0;height:50%;background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0))}
+.slogan{font-family:MS;font-weight:700;font-style:italic;font-size:32px;color:#ee07a5}
+h1,.ser{font-family:IS;font-weight:400;letter-spacing:-.01em}
+em{font-style:italic;color:#ee07a5}

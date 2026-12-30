@@ -1,0 +1,66 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.noir{position:absolute;inset:0;background:radial-gradient(70% 40% at 50% 62%,rgba(238,7,165,.10),rgba(238,7,165,0) 70%),radial-gradient(90% 50% at 10% 0%,rgba(216,199,158,.16),rgba(216,199,158,0) 60%),linear-gradient(165deg,#221d18,#16130f 60%,#100e0b)}
+.k{position:absolute;left:96px;top:290px;font-family:DMM;font-size:26px;letter-spacing:.24em;color:#d8c79e}
+.t{position:absolute;left:96px;right:96px;top:340px;font-family:IS;font-size:80px;line-height:1.04;color:#f5f1e6}
+.stage{position:absolute;left:110px;top:600px;width:860px;height:1100px;perspective:2200px}
+.tab{position:absolute;inset:0;transform-style:preserve-3d}
+.lay{position:absolute;inset:0;border-radius:34px;overflow:hidden}
+.cr{background:linear-gradient(165deg,#fffdf8,#f5f1e6 60%,#ece4d0);box-shadow:0 60px 120px rgba(0,0,0,.55)}
+.xr{background:linear-gradient(165deg,#1d1915,#120f0c);border:2px solid rgba(216,199,158,.5)}
+.cd{position:absolute;border-radius:20px;padding:22px 26px}
+.cr .cd{background:#fff;border:2px solid #e6dcc4;box-shadow:0 8px 18px rgba(60,45,20,.08)}
+.xr .cd{border:2px solid rgba(216,199,158,.55)}
+.ct{font-family:DMM;font-size:19px;letter-spacing:.14em;text-transform:uppercase}
+.cr .ct{color:#9a8350}.xr .ct{color:#d8c79e}
+.big{font-family:IS;font-size:96px;line-height:1;margin-top:14px}
+.cr .big{color:#1f1a16}.xr .big{color:#f5f1e6}
+.ln{height:14px;border-radius:7px;margin-top:16px}
+.cr .ln{background:#efe7d6}.xr .ln{background:none;border:1.5px dashed rgba(216,199,158,.5)}
+.pill{display:inline-block;padding:8px 16px;border-radius:999px;font-family:Jost;font-size:22px;margin:10px 8px 0 0}
+.cr .pill{background:#f5f1e6;border:1.5px solid #e1d5ba;color:#5d5238}.xr .pill{border:1.5px solid rgba(216,199,158,.6);color:#d8c79e}
+.mk{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;z-index:20}
+.lb{position:absolute;transform:translateX(-50%);white-space:nowrap;padding:10px 18px;border-radius:999px;font-family:DMM;font-size:21px;letter-spacing:.04em;z-index:21;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.scan{position:absolute;left:-30px;right:-30px;height:6px;background:#ff3cb6;box-shadow:0 0 30px 10px rgba(238,7,165,.55),0 0 90px 30px rgba(238,7,165,.25);z-index:15;border-radius:3px}
+.chip{position:absolute;left:96px;top:540px;font-family:DMM;font-size:20px;letter-spacing:.16em;color:#d8c79e;border:1.5px solid rgba(216,199,158,.6);border-radius:999px;padding:8px 18px}
+</style></head><body><div id="root"></div><script src="common_built.js"></script><script src="__EP__"></script><script>
+const BT=60/129,b=n=>n*BT;const T=b(72);
+function rev(t0,d,t){return `clip-path:inset(-30px ${(100-100*eio((t-t0)/d)).toFixed(2)}% -30px -30px)`}
+const CR=EP.board('cr'),XR=EP.board('xr');const LEAK=EP.leaks;
+function frame(t){let h='<div class="noir"></div>';
+ const ti=eio((t-b(3))/b(4));
+ const rx=lerp(12,4,eio((t-b(8))/b(6))),ry=lerp(-10,-3,eio((t-b(8))/b(6)));
+ const zoom=eio((t-b(28))/b(3))*(1-eio((t-b(39))/b(3)));const blurB=16*zoom;
+ const fin=eio((t-b(56))/b(4));
+ const camS=(1+0.04*cl(t/b(56)))*(1-0.12*fin);
+ const ys=lerp(-20,1120,cl((t-b(12))/b(12)));const scanOn=t>b(12)&&t<b(24.3);
+ const xrA=t<b(40)?1:1-eio((t-b(48))/b(6));
+ let lay=`<div class="lay cr">${CR}</div>`;
+ lay+=`<div class="lay xr" style="clip-path:inset(0 0 ${t<b(12)?1100:Math.max(0,1100-ys)}px 0);opacity:${xrA}">${XR}</div>`;
+ if(scanOn)lay+=`<div class="scan" style="top:${ys}px"></div>`;
+ LEAK.forEach(([x,y,lab,fix],i)=>{const tp=b(12)+b(12)*(y+20)/1140+0.05;if(t<tp)return;const a=ease((t-tp)/b(1));const tf=b(42)+i*b(2);const fixed=t>tf;const fk=ease((t-tf)/b(1));
+  const ph=((t-tp)/b(2))%1;const col=fixed?'#7b9a80':'#ee07a5';
+  lay+=`<div class="mk" style="left:${x}px;top:${y}px;background:${col};opacity:${a};box-shadow:0 0 0 ${fixed?0:(ph*26).toFixed(1)}px rgba(238,7,165,${fixed?0:(0.5*(1-ph)).toFixed(2)})">${fixed?'<svg width="56" height="56"><path d="M17 29 L25 37 L40 20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}</div>`;
+  lay+=`<div class="lb" style="left:${Math.min(Math.max(x-60,160),700)}px;top:${y+40}px;opacity:${a};transform:translateX(-50%) translateY(${(1-a)*14}px);background:${fixed?'#f5f1e6':'#1a1714'};color:${fixed?'#4f6b54':'#ff7fcf'};border:2px solid ${col}">${fixed?'✓ '+fix:lab}</div>`;});
+ h+=`<div class="stage" style="transform:translateY(${(1-ti)*1300 + fin*-40}px) scale(${camS});filter:blur(${blurB.toFixed(1)}px) brightness(${(1-0.6*zoom).toFixed(2)});opacity:${1-eio((t-b(64))/b(2))}"><div class="tab" style="transform:rotateX(${rx}deg) rotateY(${ry}deg)">${lay}</div></div>`;
+ if(t>b(8)&&t<b(28))h+=`<div class="chip" style="opacity:${ease((t-b(8))/b(1))*(1-ease((t-b(27))/b(1)))}">${EP.chip}</div>`;
+ // diagnosis overlay
+ if(zoom>0){const v=Math.round(EP.diag[0]*eio((t-b(29))/b(4)));
+  h+=`<div class="L" style="left:0;right:0;top:820px;text-align:center;opacity:${zoom};z-index:40">
+   <div style="font-family:DMM;font-size:26px;letter-spacing:.24em;color:#d8c79e">RÉSULTAT DE LA RADIO</div>
+   <div class="ser" style="font-style:italic;font-size:360px;line-height:1;color:#ee07a5;text-shadow:0 20px 80px rgba(238,7,165,.45)">${v}${EP.diag[1]}</div>
+   <div style="font-family:Jost;font-weight:300;font-size:46px;color:#f5f1e6">${EP.diag[2]}</div>
+   <div style="font-family:DMM;font-size:20px;letter-spacing:.14em;color:#d8c79e;margin-top:24px">CAS TYPE FICTIF · À TITRE D’EXEMPLE</div></div>`;}
+ const S=EP.titles;
+ S.forEach(([a,z,k,ti2])=>{if(!ti2)return;const A=b(a),Z=b(z);if(t<A-0.01||t>Z+b(1))return;const o=1-eio((t-Z)/b(1));
+  h+=`<div style="opacity:${o}"><div class="k" style="opacity:${ease((t-A)/b(1))}">${k}</div><div class="t" style="${rev(A+b(0.3),b(2.5),t)}">${ti2}</div></div>`;});
+ if(t<b(65))h+=chrome({gold:'#d8c79e',labc:'#ee07a5',lab:EP.lab,cnt:'',p:cl(t/b(64)),bot:''});
+ if(t>b(64)){const e=ease((t-b(64))/b(1.5));
+  h+=`<div class="L" style="inset:0;opacity:${e};background:radial-gradient(120% 60% at 15% 0%,rgba(255,255,255,.85),rgba(255,255,255,0) 55%),linear-gradient(160deg,#fbf8f1,#f5f1e6 45%,#efe8d8);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+   <img src="${img(LOGO)}" style="width:380px;margin-bottom:40px">
+   <h1 style="font-size:104px;line-height:1.05;color:#1f1a16;${rev(b(64.5),b(2.5),t)}">${EP.end}</h1>
+   <div class="btn" style="margin-top:56px;opacity:${ease((t-b(67))/b(1.2))}">Premier appel offert · 30 min</div>
+   <div class="slogan" style="margin-top:34px;opacity:${ease((t-b(68.5))/b(1.2))}">Tu as osé te lancer. Ose déléguer.</div></div>`;
+  h+=chrome({gold:'#b8995a',labc:'#ee07a5',lab:'Nendy Services',cnt:'',p:1,bot:'nendyservices.com'});}
+ document.getElementById('root').innerHTML=h;}
+</script></body></html>
